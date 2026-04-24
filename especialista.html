@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2D5A4A" />
+<meta name="description" content="Conoce a Erika, enfermera titulada y especialista detrás de Menta Spa." />
+<title>La Especialista — Menta Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* HERO de especialista */
+  .esp-hero{
+    position:relative;overflow:hidden;padding:56px 0 72px;
+    background:
+      radial-gradient(100% 70% at 85% 10%, rgba(243,217,195,.7), transparent 65%),
+      radial-gradient(90% 70% at -10% 110%, rgba(168,213,194,.45), transparent 60%),
+      linear-gradient(180deg,var(--cream-warm) 0%, var(--cream) 100%);
+  }
+  .esp-hero h1{font-size:clamp(2.6rem,10vw,4rem)}
+  .esp-hero .eyebrow{color:var(--terracotta)}
+  .esp-hero .content{position:relative;z-index:2}
+  .esp-hero .intro{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25rem;color:var(--ink-soft);margin:12px 0 24px;
+  }
+  .portrait-frame{
+    margin:28px 0 0;transform:rotate(1.5deg);
+  }
+
+  /* Bio */
+  .bio{background:var(--cream)}
+  .bio .row{display:grid;gap:32px;align-items:center}
+  .bio-text h2{font-size:clamp(1.9rem,6vw,2.4rem)}
+  .bio-text .lead{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.2rem;color:var(--forest);line-height:1.5;margin-bottom:16px;
+  }
+  .signature-card{
+    margin-top:24px;padding:22px 24px;
+    background:linear-gradient(135deg,var(--mint-mist),var(--white));
+    border-radius:var(--radius);
+    border:1px solid rgba(168,213,194,.5);
+    box-shadow:var(--shadow-soft);
+  }
+  .signature-card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+  .signature-name{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:2rem;color:var(--forest-deep);margin-bottom:2px;display:block;
+  }
+
+  /* Credenciales */
+  .credenciales{
+    background:linear-gradient(180deg,var(--mint-mist),var(--cream));
+  }
+  .cred-grid{display:grid;gap:16px;margin-top:28px}
+  .cred-card{
+    padding:24px;background:var(--white);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-soft);
+    display:flex;gap:18px;align-items:flex-start;
+    position:relative;overflow:hidden;
+    border:1px solid rgba(168,213,194,.25);
+  }
+  .cred-card::after{
+    content:"";position:absolute;right:-40px;bottom:-40px;width:120px;height:120px;
+    background:radial-gradient(circle,rgba(168,213,194,.25),transparent 70%);
+  }
+  .cred-icon{
+    flex:0 0 52px;height:52px;border-radius:14px;
+    background:linear-gradient(135deg,var(--mint),var(--sage));
+    color:var(--forest-deep);display:grid;place-items:center;
+    box-shadow:inset 0 -3px 6px rgba(30,63,52,.15);
+  }
+  .cred-card h3{font-size:1.2rem;margin-bottom:4px}
+  .cred-card p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+  /* Enfoque */
+  .enfoque{
+    background:linear-gradient(180deg,var(--forest),var(--forest-deep));
+    color:var(--cream);
+  }
+  .enfoque h2{color:var(--cream)}
+  .enfoque .eyebrow{color:var(--mint)}
+  .enfoque .lead{
+    color:rgba(245,240,232,.9);font-size:1.05rem;
+  }
+  .enfoque-pillars{display:grid;gap:18px;margin-top:28px}
+  .pillar{
+    padding:24px;
+    background:rgba(245,240,232,.06);
+    border:1px solid rgba(168,213,194,.2);
+    border-radius:var(--radius);
+    backdrop-filter:blur(10px);
+  }
+  .pillar .num{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:2.6rem;color:var(--mint);line-height:1;display:block;margin-bottom:6px;
+  }
+  .pillar h3{color:var(--cream);font-size:1.2rem;margin-bottom:6px}
+  .pillar p{color:rgba(245,240,232,.8);font-size:.93rem;margin:0}
+
+  /* CTA */
+  .esp-cta{
+    background:
+      radial-gradient(80% 60% at 80% 10%, rgba(196,154,108,.3), transparent 60%),
+      linear-gradient(180deg,var(--peach),var(--cream));
+    text-align:center;
+  }
+  .esp-cta .btn{margin-top:8px}
+
+  @media (min-width:720px){
+    .esp-hero .row{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+    .portrait-frame{margin:0}
+    .bio .row{grid-template-columns:1fr 1fr}
+    .cred-grid{grid-template-columns:repeat(2,1fr)}
+    .enfoque-pillars{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="leafGrad" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#CDE4D8"/><stop offset="60%" stop-color="#A8D5C2"/><stop offset="100%" stop-color="#8FB8A3"/>
+    </linearGradient>
+    <symbol id="leaf" viewBox="0 0 200 200">
+      <path d="M100 10 C 55 30, 28 80, 38 140 C 50 180, 90 195, 100 195 C 110 195, 150 180, 162 140 C 172 80, 145 30, 100 10 Z" fill="url(#leafGrad)"/>
+      <path d="M100 10 L100 195" stroke="#2D5A4A" stroke-width="1" opacity=".35" fill="none"/>
+      <path d="M100 40 Q125 55 148 85 M100 70 Q128 85 152 115 M100 100 Q128 115 150 145 M100 40 Q75 55 52 85 M100 70 Q72 85 48 115 M100 100 Q72 115 50 145" stroke="#2D5A4A" stroke-width=".8" fill="none" opacity=".3"/>
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 120 200">
+      <path d="M60 10 L60 190" stroke="#4A7560" stroke-width="1.5" fill="none"/>
+      <ellipse cx="40" cy="50" rx="18" ry="9" fill="#8FB8A3" transform="rotate(-35 40 50)"/>
+      <ellipse cx="80" cy="70" rx="18" ry="9" fill="#A8D5C2" transform="rotate(35 80 70)"/>
+      <ellipse cx="42" cy="95" rx="18" ry="9" fill="#8FB8A3" transform="rotate(-35 42 95)"/>
+      <ellipse cx="78" cy="120" rx="18" ry="9" fill="#A8D5C2" transform="rotate(35 78 120)"/>
+      <ellipse cx="44" cy="145" rx="16" ry="8" fill="#8FB8A3" transform="rotate(-35 44 145)"/>
+      <ellipse cx="76" cy="165" rx="16" ry="8" fill="#A8D5C2" transform="rotate(35 76 165)"/>
+    </symbol>
+    <symbol id="logo-mint" viewBox="0 0 24 24">
+      <path d="M12 2c3 4 5 8 5 12a5 5 0 0 1-10 0c0-4 2-8 5-12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg width="18" height="18"><use href="#logo-mint"/></svg></span>
+      Menta <em>Spa</em>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="especialista.html" class="active">Especialista</a>
+      <a href="tratamientos.html">Tratamientos</a>
+      <a href="citas.html">Citas</a>
+      <a href="historia.html">Mi historia</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="esp-hero">
+  <svg class="leaf-deco tr" aria-hidden="true"><use href="#leaf"/></svg>
+  <svg class="leaf-deco bl" aria-hidden="true"><use href="#sprig"/></svg>
+  <div class="container content-above">
+    <div class="row">
+      <div>
+        <span class="eyebrow">La Especialista</span>
+        <h1>Erika</h1>
+        <p class="intro">Enfermera titulada, maestra en ciencias de la salud y alma detrás de cada protocolo Menta.</p>
+        <a class="btn btn-primary" href="#agendar">
+          Agendar con Erika
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="portrait-frame img-frame">
+        <div class="img-wrap tall">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=85"
+               alt="Retrato de Erika, especialista en estética clínica"
+               loading="eager" onerror="this.style.display='none'"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="bio">
+  <div class="container">
+    <div class="row">
+      <div class="img-frame">
+        <div class="img-wrap wide">
+          <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=800&q=80"
+               alt="Manos profesionales aplicando cuidado facial"
+               loading="lazy" onerror="this.style.display='none'"/>
+        </div>
+      </div>
+
+      <div class="bio-text">
+        <span class="eyebrow">Su historia</span>
+        <h2>Ciencia, sensibilidad y oficio</h2>
+        <p class="lead">Erika integra el conocimiento clínico con las técnicas más avanzadas en cosmetología y relajación.</p>
+        <p>Con una sólida trayectoria en posgrados y diplomados, su trabajo va más allá de la superficie: <strong>no solo trata la piel, entiende el cuerpo, su fisiología y sus necesidades reales</strong>.</p>
+        <p>Cada cliente recibe una atención diagnóstica antes de cualquier tratamiento. Porque para Erika, la belleza empieza con escuchar.</p>
+
+        <div class="signature-card">
+          <span class="signature-name">Erika</span>
+          <p>Enfermera titulada · Maestra en Ciencias de la Salud<br/>Fundadora y especialista de Menta Spa</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENCIALES -->
+<section class="credenciales">
+  <svg class="leaf-deco tl" aria-hidden="true" style="opacity:.4"><use href="#leaf"/></svg>
+  <div class="container content-above">
+    <div class="section-head center">
+      <svg class="divider-leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 4 5 8 5 12a5 5 0 0 1-10 0c0-4 2-8 5-12Z"/></svg>
+      <span class="eyebrow">Formación</span>
+      <h2>Especialidades y áreas de estudio</h2>
+      <p>Su preparación une la precisión clínica de la enfermería con el arte del cuidado estético.</p>
+    </div>
+
+    <div class="cred-grid">
+      <div class="cred-card">
+        <div class="cred-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 0 4 10 15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0-4-10 15.3 15.3 0 0 0 4-10z"/></svg>
+        </div>
+        <div>
+          <h3>Cosmetología clínica</h3>
+          <p>Protocolos de diagnóstico y tratamiento de piel con criterio médico.</p>
+        </div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M12 16v4"/><circle cx="12" cy="10" r="2"/></svg>
+        </div>
+        <div>
+          <h3>Aparatología estética avanzada</h3>
+          <p>Microdermoabrasión, alta frecuencia, LED, skin scrubber y más.</p>
+        </div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0"/><path d="M12 3v4"/><path d="M5.6 5.6l2.8 2.8"/><path d="M18.4 5.6l-2.8 2.8"/><circle cx="12" cy="14" r="3"/></svg>
+        </div>
+        <div>
+          <h3>Drenaje linfático</h3>
+          <p>Técnicas especializadas para circulación, desinflamación y detox.</p>
+        </div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>
+        </div>
+        <div>
+          <h3>Reflexología y terapias complementarias</h3>
+          <p>Abordaje integral del bienestar a través del cuerpo y sus puntos de energía.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENFOQUE -->
+<section class="enfoque">
+  <svg class="leaf-deco br" aria-hidden="true" style="opacity:.18"><use href="#leaf"/></svg>
+  <div class="container content-above">
+    <div class="section-head">
+      <span class="eyebrow">Enfoque</span>
+      <h2>Un método construido<br/>con criterio y cariño</h2>
+      <p class="lead">Tres pilares guían cada sesión en Menta Spa.</p>
+    </div>
+
+    <div class="enfoque-pillars">
+      <div class="pillar">
+        <span class="num">01</span>
+        <h3>Diagnóstico</h3>
+        <p>Evaluación individual antes de cualquier procedimiento. No hay dos pieles iguales.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">02</span>
+        <h3>Técnica</h3>
+        <p>Aplicación con aparatología y protocolos clínicos validados por la ciencia.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">03</span>
+        <h3>Cuidado</h3>
+        <p>Seguimiento honesto, recomendaciones claras y una experiencia sensorial cuidada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="esp-cta" id="agendar">
+  <svg class="leaf-deco tl" aria-hidden="true" style="opacity:.5"><use href="#sprig"/></svg>
+  <div class="container content-above">
+    <span class="eyebrow">Tu cita</span>
+    <h2>Conoce a Erika<br/>y a tu mejor versión</h2>
+    <p style="color:var(--ink-soft);max-width:42ch;margin:0 auto 22px">La primera consulta incluye diagnóstico sin costo. Solo reserva por WhatsApp y cuenta lo que tu piel o cuerpo necesitan.</p>
+    <a class="btn btn-copper" href="https://wa.me/?text=Hola%20Erika%2C%20quisiera%20agendar%20una%20consulta%20en%20Menta%20Spa." target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L0 24l6.5-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4zM12.1 21.5h-.1a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.9 1 1-3.8-.2-.4a9.7 9.7 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.9-9.5 9.9z"/></svg>
+      Agendar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="logo">
+      <span class="logo-mark"><svg width="18" height="18"><use href="#logo-mint"/></svg></span>
+      Menta <em>Spa</em>
+    </div>
+    <p><em>Frescura · Precisión · Cuidado · Renovación</em></p>
+    <nav class="footer-nav" aria-label="Pie de página">
+      <a href="index.html">Inicio</a>
+      <a href="especialista.html">Especialista</a>
+      <a href="tratamientos.html">Tratamientos</a>
+      <a href="citas.html">Citas</a>
+      <a href="historia.html">Mi historia</a>
+    </nav>
+    <p>© <span id="year"></span> Menta Spa — Especialista: Erika</p>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/?text=Hola%20Menta%20Spa%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L0 24l6.5-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4zm-3 12.7c-.3.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4-.1.7.5.3.6 1 2.2 1 2.3 0 .1.1.3 0 .5-.1.2-.2.3-.3.5-.1.1-.3.4-.4.5-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.2.5.2.7 0 .2-.2.8-.8 1-1.1.2-.4.4-.3.7-.2.3.1 1.7.8 2 .9.3.1.5.2.6.4.1.2.1.7-.1 1.4z"/></svg>
+</a>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

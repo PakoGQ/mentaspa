@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2D5A4A" />
+<meta name="description" content="Portal privado de pacientes — consulta tu historia clínica en Menta Spa." />
+<title>Mi Historia Clínica — Menta Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* hero privado */
+  .priv-hero{
+    position:relative;overflow:hidden;padding:48px 0 40px;
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(168,213,194,.55), transparent 60%),
+      radial-gradient(90% 70% at -10% 110%, rgba(243,217,195,.35), transparent 60%),
+      linear-gradient(180deg,var(--mint-mist) 0%, var(--cream) 100%);
+  }
+  .priv-hero .content{position:relative;z-index:2;text-align:center}
+  .lock-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;border-radius:999px;
+    background:var(--white);color:var(--forest-deep);
+    font-size:.74rem;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;
+    box-shadow:var(--shadow-soft);
+    border:1px solid rgba(168,213,194,.4);
+    margin-bottom:18px;
+  }
+  .lock-badge svg{color:var(--forest)}
+
+  /* Login card */
+  .login-section{
+    background:var(--cream);padding:0 0 72px;
+  }
+  .login-card{
+    background:var(--white);
+    border-radius:var(--radius-xl);
+    padding:32px 26px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(168,213,194,.3);
+    max-width:440px;margin:0 auto;
+    position:relative;overflow:hidden;
+  }
+  .login-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--mint),var(--sage),var(--copper));
+  }
+  .login-card h2{font-size:1.6rem;text-align:center;margin-bottom:8px}
+  .login-card .sub{text-align:center;color:var(--ink-soft);font-size:.94rem;margin-bottom:24px}
+
+  .field{display:block;margin-bottom:16px}
+  .field label{
+    display:block;font-size:.78rem;font-weight:500;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--copper-deep);margin-bottom:8px;
+  }
+  .field input{
+    width:100%;padding:14px 16px;
+    border:1.5px solid rgba(45,90,74,.18);
+    border-radius:14px;
+    font-family:inherit;font-size:1rem;color:var(--ink);
+    background:var(--cream);
+    transition:border-color .2s, background .2s, box-shadow .2s;
+    min-height:52px;
+  }
+  .field input:focus{
+    outline:none;border-color:var(--mint);
+    background:var(--white);
+    box-shadow:0 0 0 4px rgba(168,213,194,.25);
+  }
+  .hint{
+    margin-top:14px;padding:12px 14px;
+    background:var(--mint-mist);border-radius:12px;
+    font-size:.82rem;color:var(--forest-deep);
+    border-left:3px solid var(--mint);
+  }
+  .hint strong{color:var(--forest)}
+  .hint code{
+    background:var(--white);padding:2px 8px;border-radius:6px;
+    font-family:inherit;font-weight:500;color:var(--forest-deep);
+  }
+  .error-msg{
+    margin-top:14px;padding:12px 14px;
+    background:#FDECEA;border:1px solid #F5C4C0;
+    border-radius:12px;color:#9B3B38;font-size:.88rem;
+    display:none;
+  }
+  .error-msg.show{display:block}
+
+  /* Dashboard */
+  .dashboard{display:none;padding-bottom:72px}
+  .dashboard.show{display:block}
+
+  .patient-hero{
+    background:linear-gradient(135deg,var(--forest),var(--moss));
+    color:var(--cream);
+    padding:32px 0 40px;position:relative;overflow:hidden;
+  }
+  .patient-hero .leaf-deco{opacity:.15}
+  .patient-row{
+    display:flex;gap:18px;align-items:center;position:relative;z-index:1;
+  }
+  .avatar{
+    flex:0 0 68px;width:68px;height:68px;border-radius:50%;
+    background:linear-gradient(135deg,var(--mint-soft),var(--mint));
+    color:var(--forest-deep);
+    display:grid;place-items:center;
+    font-family:"Cormorant Garamond",serif;font-size:1.8rem;font-weight:500;
+    border:2px solid rgba(245,240,232,.3);
+    box-shadow:0 10px 20px -8px rgba(0,0,0,.3);
+  }
+  .patient-hero h1{
+    font-size:clamp(1.9rem,7vw,2.6rem);
+    color:var(--cream);margin:0 0 4px;
+  }
+  .patient-hero .meta{
+    font-size:.88rem;color:rgba(245,240,232,.85);
+    display:flex;flex-wrap:wrap;gap:4px 14px;
+  }
+  .logout{
+    margin-top:16px;font-size:.8rem;letter-spacing:.1em;
+    color:rgba(245,240,232,.7);
+    display:inline-flex;align-items:center;gap:6px;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  .logout:hover{color:var(--mint)}
+
+  /* Section cards */
+  .clinical-wrap{padding:32px 0 0;background:var(--cream)}
+  .panel{
+    background:var(--white);border-radius:var(--radius-lg);
+    padding:22px 22px 24px;margin-bottom:18px;
+    box-shadow:var(--shadow-soft);
+    border:1px solid rgba(168,213,194,.25);
+    position:relative;
+  }
+  .panel-head{
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:16px;
+  }
+  .panel-icon{
+    flex:0 0 40px;width:40px;height:40px;border-radius:12px;
+    background:linear-gradient(135deg,var(--mint),var(--sage));
+    color:var(--forest-deep);
+    display:grid;place-items:center;
+    box-shadow:inset 0 -2px 4px rgba(30,63,52,.15);
+  }
+  .panel-icon.warm{background:linear-gradient(135deg,var(--copper),var(--copper-deep));color:var(--cream)}
+  .panel-icon.alert{background:linear-gradient(135deg,#E8A59E,#C46B62);color:var(--cream)}
+  .panel-head h2{
+    font-size:1.25rem;margin:0;line-height:1.2;
+    color:var(--forest-deep);
+  }
+  .panel-head .subtitle{
+    display:block;font-family:"DM Sans",sans-serif;
+    font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--copper-deep);font-weight:500;margin-bottom:2px;
+  }
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip-tag{
+    padding:7px 14px;border-radius:999px;
+    font-size:.85rem;font-weight:500;
+    background:var(--mint-mist);color:var(--forest-deep);
+    border:1px solid rgba(168,213,194,.5);
+  }
+  .chip-tag.alert{background:#FDECEA;color:#9B3B38;border-color:#F5C4C0}
+  .chip-tag.warn{background:var(--peach);color:#7E4D2C;border-color:var(--blush)}
+
+  /* info grid */
+  .info-grid{display:grid;gap:10px}
+  .info-row{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:10px 0;border-bottom:1px dashed rgba(45,90,74,.12);
+  }
+  .info-row:last-child{border-bottom:none}
+  .info-row .label{color:var(--ink-soft);font-size:.88rem}
+  .info-row .value{font-weight:500;color:var(--forest-deep);text-align:right}
+
+  /* measurements grid */
+  .measure-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .m-card{
+    padding:14px;
+    background:linear-gradient(135deg,var(--mint-mist),var(--white));
+    border-radius:14px;
+    border:1px solid rgba(168,213,194,.35);
+    text-align:center;
+  }
+  .m-card .m-label{
+    display:block;font-size:.68rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;
+    color:var(--copper-deep);margin-bottom:4px;
+  }
+  .m-card .m-value{
+    font-family:"Cormorant Garamond",serif;font-size:1.5rem;
+    font-weight:600;color:var(--forest-deep);line-height:1;
+  }
+  .m-card .m-unit{font-size:.8rem;color:var(--ink-soft);font-family:"DM Sans",sans-serif;font-weight:400;margin-left:2px}
+
+  /* labs */
+  .lab-row{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 14px;background:var(--cream);border-radius:12px;margin-bottom:8px;
+    border:1px solid rgba(45,90,74,.08);
+  }
+  .lab-row .lab-name{font-weight:500;color:var(--forest-deep);font-size:.93rem}
+  .lab-status{
+    font-size:.75rem;font-weight:500;letter-spacing:.08em;
+    padding:4px 12px;border-radius:999px;
+    background:var(--peach);color:#7E4D2C;
+    border:1px solid var(--blush);
+  }
+  .lab-status.ok{background:var(--mint-mist);color:var(--forest);border-color:var(--mint)}
+  .lab-status.alert{background:#FDECEA;color:#9B3B38;border-color:#F5C4C0}
+  .lab-hint{font-size:.82rem;color:var(--ink-soft);margin-top:10px;display:flex;gap:8px;align-items:center}
+  .lab-hint svg{flex-shrink:0;color:var(--copper-deep)}
+
+  /* Timeline */
+  .timeline{position:relative;padding-left:22px;margin-top:8px}
+  .timeline::before{
+    content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--mint),var(--sage),var(--copper));
+    border-radius:2px;
+  }
+  .visit{
+    position:relative;margin-bottom:22px;
+    background:var(--white);border-radius:var(--radius-lg);
+    padding:20px;
+    box-shadow:var(--shadow-soft);
+    border:1px solid rgba(168,213,194,.25);
+  }
+  .visit::before{
+    content:"";position:absolute;left:-23px;top:28px;
+    width:14px;height:14px;border-radius:50%;
+    background:var(--white);
+    border:3px solid var(--mint);
+    box-shadow:0 0 0 4px rgba(168,213,194,.25);
+  }
+  .visit-date{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 12px;border-radius:999px;
+    background:linear-gradient(135deg,var(--forest),var(--moss));color:var(--cream);
+    font-size:.76rem;font-weight:500;letter-spacing:.08em;
+    margin-bottom:10px;
+  }
+  .visit h3{
+    font-size:1.3rem;margin:4px 0 10px;color:var(--forest-deep);
+  }
+  .visit .treatments{
+    display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;
+  }
+  .treatment-pill{
+    padding:5px 11px;border-radius:8px;font-size:.8rem;
+    background:var(--mint-mist);color:var(--forest-deep);
+    border:1px solid rgba(168,213,194,.4);
+  }
+  .analysis{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.02rem;line-height:1.6;color:var(--ink);
+    padding:16px 18px;
+    background:var(--cream);border-left:3px solid var(--copper);
+    border-radius:8px;
+    margin:10px 0 12px;
+  }
+  .next-appt{
+    display:flex;gap:10px;align-items:center;
+    padding:10px 14px;background:var(--mint-mist);
+    border-radius:10px;font-size:.88rem;color:var(--forest-deep);
+    border:1px dashed rgba(45,90,74,.25);
+  }
+  .next-appt svg{color:var(--forest)}
+  .next-appt strong{font-weight:600}
+
+  /* Signature */
+  .signature-block{
+    margin-top:20px;padding-top:18px;
+    border-top:1px solid rgba(45,90,74,.1);
+    text-align:right;font-size:.82rem;color:var(--ink-soft);
+  }
+  .signature-block .name{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.3rem;color:var(--forest-deep);
+    display:block;
+  }
+
+  /* Actions */
+  .hist-actions{
+    display:flex;flex-direction:column;gap:10px;margin-top:20px;
+  }
+
+  /* Disclaimer */
+  .privacy-note{
+    margin-top:22px;padding:16px 18px;
+    background:var(--cream-warm);border-radius:14px;
+    font-size:.84rem;color:var(--ink-soft);line-height:1.55;
+    display:flex;gap:12px;align-items:flex-start;
+    border:1px solid rgba(196,154,108,.25);
+  }
+  .privacy-note svg{flex-shrink:0;color:var(--copper-deep);margin-top:2px}
+
+  @media (min-width:720px){
+    .measure-grid{grid-template-columns:repeat(4,1fr)}
+    .hist-actions{flex-direction:row;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="leafGrad" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#CDE4D8"/><stop offset="60%" stop-color="#A8D5C2"/><stop offset="100%" stop-color="#8FB8A3"/>
+    </linearGradient>
+    <symbol id="leaf" viewBox="0 0 200 200">
+      <path d="M100 10 C 55 30, 28 80, 38 140 C 50 180, 90 195, 100 195 C 110 195, 150 180, 162 140 C 172 80, 145 30, 100 10 Z" fill="url(#leafGrad)"/>
+      <path d="M100 10 L100 195" stroke="#2D5A4A" stroke-width="1" opacity=".35" fill="none"/>
+      <path d="M100 40 Q125 55 148 85 M100 70 Q128 85 152 115 M100 100 Q128 115 150 145 M100 40 Q75 55 52 85 M100 70 Q72 85 48 115 M100 100 Q72 115 50 145" stroke="#2D5A4A" stroke-width=".8" fill="none" opacity=".3"/>
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 120 200">
+      <path d="M60 10 L60 190" stroke="#4A7560" stroke-width="1.5" fill="none"/>
+      <ellipse cx="40" cy="50" rx="18" ry="9" fill="#8FB8A3" transform="rotate(-35 40 50)"/>
+      <ellipse cx="80" cy="70" rx="18" ry="9" fill="#A8D5C2" transform="rotate(35 80 70)"/>
+      <ellipse cx="42" cy="95" rx="18" ry="9" fill="#8FB8A3" transform="rotate(-35 42 95)"/>
+      <ellipse cx="78" cy="120" rx="18" ry="9" fill="#A8D5C2" transform="rotate(35 78 120)"/>
+      <ellipse cx="44" cy="145" rx="16" ry="8" fill="#8FB8A3" transform="rotate(-35 44 145)"/>
+      <ellipse cx="76" cy="165" rx="16" ry="8" fill="#A8D5C2" transform="rotate(35 76 165)"/>
+    </symbol>
+    <symbol id="logo-mint" viewBox="0 0 24 24">
+      <path d="M12 2c3 4 5 8 5 12a5 5 0 0 1-10 0c0-4 2-8 5-12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg width="18" height="18"><use href="#logo-mint"/></svg></span>
+      Menta <em>Spa</em>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="especialista.html">Especialista</a>
+      <a href="tratamientos.html">Tratamientos</a>
+      <a href="citas.html">Citas</a>
+      <a href="historia.html" class="active">Mi historia</a>
+    </nav>
+  </div>
+</header>
+
+<!-- LOGIN VIEW -->
+<div id="login-view">
+  <section class="priv-hero">
+    <svg class="leaf-deco tr" aria-hidden="true"><use href="#leaf"/></svg>
+    <svg class="leaf-deco bl" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="container content">
+      <div class="lock-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Portal privado
+      </div>
+      <h1>Tu historia clínica,<br/><span class="italic">siempre a la mano.</span></h1>
+      <p style="color:var(--ink-soft);max-width:42ch;margin:0 auto">Consulta de forma segura los detalles de tus consultas, tratamientos realizados y recomendaciones de Erika.</p>
+    </div>
+  </section>
+
+  <section class="login-section">
+    <div class="container">
+      <div class="login-card">
+        <h2>Accede a tu expediente</h2>
+        <p class="sub">Ingresa tu nombre registrado para consultar tu historia.</p>
+
+        <form id="login-form" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="patient-id">Nombre del paciente</label>
+            <input id="patient-id" type="text" placeholder="Ej. Andrea" inputmode="text" autocapitalize="words" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%">
+            Acceder a mi historia
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+
+          <div class="error-msg" id="login-error">No encontramos una historia registrada con ese nombre. Verifica o contáctanos.</div>
+        </form>
+
+        <div class="hint">
+          <strong>Demo:</strong> prueba con <code>Andrea</code> o <code>Cristina</code> para ver ejemplos reales.
+        </div>
+
+        <div class="privacy-note" style="margin-top:18px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Tu información médica es confidencial y solo es accesible para ti y para Erika. Si necesitas una copia en PDF o actualizar algún dato, escríbenos por WhatsApp.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DASHBOARD VIEW -->
+<div id="dashboard" class="dashboard">
+  <section class="patient-hero">
+    <svg class="leaf-deco tr" aria-hidden="true"><use href="#leaf"/></svg>
+    <svg class="leaf-deco bl" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="container">
+      <div class="patient-row">
+        <div class="avatar" id="p-avatar">—</div>
+        <div>
+          <span style="font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:500">Expediente de</span>
+          <h1 id="p-name">—</h1>
+          <div class="meta" id="p-meta"></div>
+        </div>
+      </div>
+      <a href="#" class="logout" id="logout">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        Cerrar sesión
+      </a>
+    </div>
+  </section>
+
+  <div class="clinical-wrap">
+    <div class="container">
+
+      <!-- Diagnósticos -->
+      <div class="panel" id="panel-dx">
+        <div class="panel-head">
+          <div class="panel-icon alert">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div>
+            <span class="subtitle">Diagnóstico médico</span>
+            <h2>Antecedentes</h2>
+          </div>
+        </div>
+        <div class="chips" id="p-dx"></div>
+      </div>
+
+      <!-- Medicamentos / Alergias -->
+      <div class="panel" id="panel-med">
+        <div class="panel-head">
+          <div class="panel-icon warm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          </div>
+          <div>
+            <span class="subtitle">Medicamentos y alergias</span>
+            <h2>Datos básicos</h2>
+          </div>
+        </div>
+        <div class="info-grid" id="p-med"></div>
+      </div>
+
+      <!-- Laboratorio -->
+      <div class="panel" id="panel-lab" style="display:none">
+        <div class="panel-head">
+          <div class="panel-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v7.5L3 21h18L15 9.5V2"/><path d="M9 2h6"/></svg>
+          </div>
+          <div>
+            <span class="subtitle">Resultados de laboratorio</span>
+            <h2>Estudios previos</h2>
+          </div>
+        </div>
+        <div id="p-lab"></div>
+      </div>
+
+      <!-- Mediciones -->
+      <div class="panel" id="panel-measure" style="display:none">
+        <div class="panel-head">
+          <div class="panel-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3v6h-6"/><path d="m21 3-9 9"/><path d="M3 21v-6h6"/><path d="m3 21 9-9"/></svg>
+          </div>
+          <div>
+            <span class="subtitle">Mediciones antropométricas</span>
+            <h2>Tu cuerpo hoy</h2>
+          </div>
+        </div>
+        <div class="measure-grid" id="p-measure"></div>
+      </div>
+
+      <!-- Visitas (timeline) -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+          </div>
+          <div>
+            <span class="subtitle">Bitácora de consultas</span>
+            <h2>Tus visitas</h2>
+          </div>
+        </div>
+        <div class="timeline" id="p-visits"></div>
+      </div>
+
+      <!-- Firma -->
+      <div class="panel">
+        <div class="signature-block">
+          <span style="display:block;margin-bottom:6px">Historia clínica firmada por</span>
+          <span class="name">Erika Leonora Ramírez Villaseñor</span>
+          Lic. en Enfermería — Certificada en masoterapia y tratamientos faciales.
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="hist-actions">
+        <a class="btn btn-primary" href="https://wa.me/?text=Hola%20Erika%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20mi%20historia%20cl%C3%ADnica." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L0 24l6.5-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4z"/></svg>
+          Contactar a Erika
+        </a>
+        <button class="btn btn-ghost" id="print-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+          Descargar / Imprimir
+        </button>
+      </div>
+
+      <div class="privacy-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>Esta información es <strong>confidencial</strong> y está protegida. Para cualquier actualización clínica, por favor agenda una consulta con Erika.</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="logo">
+      <span class="logo-mark"><svg width="18" height="18"><use href="#logo-mint"/></svg></span>
+      Menta <em>Spa</em>
+    </div>
+    <p><em>Frescura · Precisión · Cuidado · Renovación</em></p>
+    <nav class="footer-nav" aria-label="Pie de página">
+      <a href="index.html">Inicio</a>
+      <a href="especialista.html">Especialista</a>
+      <a href="tratamientos.html">Tratamientos</a>
+      <a href="citas.html">Citas</a>
+      <a href="historia.html">Mi historia</a>
+    </nav>
+    <p>© <span id="year"></span> Menta Spa — Especialista: Erika</p>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/?text=Hola%20Menta%20Spa%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L0 24l6.5-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4zm-3 12.7c-.3.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4-.1.7.5.3.6 1 2.2 1 2.3 0 .1.1.3 0 .5-.1.2-.2.3-.3.5-.1.1-.3.4-.4.5-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.2.5.2.7 0 .2-.2.8-.8 1-1.1.2-.4.4-.3.7-.2.3.1 1.7.8 2 .9.3.1.5.2.6.4.1.2.1.7-.1 1.4z"/></svg>
+</a>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ===== Datos reales extraídos de los expedientes Menta Spa =====
+const PATIENTS = {
+  andrea: {
+    initial: 'A',
+    fullName: 'Andrea Cristina Fernández',
+    age: 25,
+    birth: null,
+    diagnoses: [{label:'Síndrome de ovario poliquístico', level:'alert'}],
+    meds: [
+      {label:'Medicamento actual', value:'Ninguno'},
+      {label:'Tratamiento facial actual', value:'Ninguno'},
+      {label:'Productos de limpieza facial', value:'Jabón Roche-Posay'},
+      {label:'Alergias', value:'Negadas'}
+    ],
+    labs: null,
+    measures: null,
+    visits: [
+      {
+        date: '19 de abril 2026',
+        title: 'Facial limpieza profunda',
+        treatments: ['Limpieza facial profunda','Microdermoabrasión','Exfoliación','Alta frecuencia','Vitamina facial con ultrasonido','Drenaje linfático facial'],
+        analysis: 'Paciente femenino de 25 años. Se observa piel mixta con tendencia a desarrollar acné; refiere diagnóstico de SOP. Se logró limpieza de células muertas con microdermoabrasión y extracción de comedones principalmente en nariz. Se aplicó alta frecuencia como bactericida y máscara facial LED con el objetivo de reducir acné y secuelas. Se anexan cuidados post-tratamiento.',
+        next: 'Facial en 15 días'
+      },
+      {
+        date: '19 de abril 2026',
+        title: 'Masaje descontracturante cuerpo completo',
+        treatments: ['Masaje manual','Aparatología'],
+        analysis: 'Se observa contractura en espalda alta con mayor evidencia en músculo trapecio del lado derecho. Se otorga técnica de amasamiento con la cual se logró disminuir el grado de contractura.',
+        next: 'Masaje semanal o quincenal'
+      }
+    ]
+  },
+
+  cristina: {
+    initial: 'C',
+    fullName: 'Cristina Pedroza González',
+    age: 54,
+    birth: '24 de julio 1971',
+    diagnoses: [
+      {label:'Resistencia a la insulina', level:'alert'},
+      {label:'Cáncer de mama', level:'alert'}
+    ],
+    meds: [
+      {label:'Últimos estudios de laboratorio', value:'Hace 2 años'},
+      {label:'Presión arterial', value:'115/64 mmHg'}
+    ],
+    labs: [
+      {name:'Colesterol', status:'Elevado', level:'alert'},
+      {name:'Triglicéridos', status:'Elevado', level:'alert'},
+      {name:'Presión arterial', status:'115/64 · Normal', level:'ok'}
+    ],
+    measures: [
+      {label:'Peso', value:'84.7', unit:'kg'},
+      {label:'Talla', value:'1.50', unit:'m'},
+      {label:'IMC', value:'37', unit:''},
+      {label:'Pecho', value:'92', unit:'cm'},
+      {label:'Cintura', value:'94.5', unit:'cm'},
+      {label:'Cadera', value:'103', unit:'cm'},
+      {label:'Brazo der.', value:'34', unit:'cm'},
+      {label:'Brazo izq.', value:'34', unit:'cm'},
+      {label:'Pierna der.', value:'60', unit:'cm'},
+      {label:'Pierna izq.', value:'58', unit:'cm'}
+    ],
+    visits: [
+      {
+        date: '19 de abril 2026',
+        title: 'Tratamiento reductivo corporal con aparatología',
+        treatments: ['Mediciones antropométricas','Lipoláser muslo izq.','Lipoláser muslo der.','Vacumterapia','Vaciado de colon','Cavitación abdomen'],
+        analysis: 'Paciente femenina de 54 años, acude a realizarse tratamiento reductivo corporal con aparatología. De acuerdo a su índice de masa corporal, se encuentra en obesidad. Procedimientos realizados en consulta: mediciones antropométricas, lipoláser y vacumterapia en muslo izquierdo y derecho, vaciado de colon y cavitación en abdomen.',
+        next: 'Viernes 24 de abril 2026'
+      }
+    ]
+  }
+};
+
+// ===== Render =====
+const $ = id => document.getElementById(id);
+
+function renderPatient(p){
+  $('p-avatar').textContent = p.initial;
+  $('p-name').textContent = p.fullName;
+
+  const meta = [];
+  meta.push(`<span>📅 ${p.age} años</span>`);
+  if (p.birth) meta.push(`<span>· Nac. ${p.birth}</span>`);
+  meta.push(`<span>· Expediente Menta Spa</span>`);
+  $('p-meta').innerHTML = meta.join('');
+
+  // Diagnoses
+  $('p-dx').innerHTML = p.diagnoses.map(d =>
+    `<span class="chip-tag ${d.level||''}">${d.label}</span>`
+  ).join('');
+
+  // Meds
+  $('p-med').innerHTML = p.meds.map(m =>
+    `<div class="info-row"><span class="label">${m.label}</span><span class="value">${m.value}</span></div>`
+  ).join('');
+
+  // Labs
+  if (p.labs) {
+    $('panel-lab').style.display = '';
+    $('p-lab').innerHTML = p.labs.map(l =>
+      `<div class="lab-row"><span class="lab-name">${l.name}</span><span class="lab-status ${l.level||''}">${l.status}</span></div>`
+    ).join('') + `<div class="lab-hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      Se recomienda repetir estudios generales.
+    </div>`;
+  } else {
+    $('panel-lab').style.display = 'none';
+  }
+
+  // Measures
+  if (p.measures) {
+    $('panel-measure').style.display = '';
+    $('p-measure').innerHTML = p.measures.map(m =>
+      `<div class="m-card"><span class="m-label">${m.label}</span><span class="m-value">${m.value}<span class="m-unit">${m.unit}</span></span></div>`
+    ).join('');
+  } else {
+    $('panel-measure').style.display = 'none';
+  }
+
+  // Visits
+  $('p-visits').innerHTML = p.visits.map(v => `
+    <article class="visit">
+      <span class="visit-date">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        ${v.date}
+      </span>
+      <h3>${v.title}</h3>
+      <div class="treatments">
+        ${v.treatments.map(t => `<span class="treatment-pill">${t}</span>`).join('')}
+      </div>
+      <p class="analysis">“${v.analysis}”</p>
+      ${v.next ? `<div class="next-appt">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span><strong>Próxima cita:</strong> ${v.next}</span>
+      </div>`: ''}
+    </article>
+  `).join('');
+}
+
+function showDashboard(p){
+  renderPatient(p);
+  $('login-view').style.display = 'none';
+  const d = $('dashboard'); d.classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showLogin(){
+  $('login-view').style.display = '';
+  $('dashboard').classList.remove('show');
+  $('patient-id').value = '';
+  $('login-error').classList.remove('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('login-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const raw = $('patient-id').value.trim().toLowerCase();
+  const key = Object.keys(PATIENTS).find(k => raw.includes(k));
+  if (key) {
+    showDashboard(PATIENTS[key]);
+  } else {
+    $('login-error').classList.add('show');
+  }
+});
+
+$('logout').addEventListener('click', e => { e.preventDefault(); showLogin(); });
+$('print-btn').addEventListener('click', () => window.print());
+</script>
+
+</body>
+</html>

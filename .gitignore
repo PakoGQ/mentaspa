@@ -1,0 +1,11 @@
+# Historias clínicas (datos de pacientes — NO publicar)
+*.docx
+
+# Herramientas locales
+.claude/
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+*.swp

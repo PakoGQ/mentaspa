@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2D5A4A" />
+<meta name="description" content="Menú completo de tratamientos faciales, masajes y bienestar de Menta Spa." />
+<title>Nuestros Tratamientos — Menta Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* Hero de tratamientos */
+  .trat-hero{
+    position:relative;overflow:hidden;padding:52px 0 56px;
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgba(168,213,194,.55), transparent 60%),
+      radial-gradient(90% 70% at 0% 110%, rgba(243,217,195,.6), transparent 60%),
+      linear-gradient(180deg,var(--mint-mist) 0%, var(--cream-warm) 100%);
+    text-align:center;
+  }
+  .trat-hero h1{font-size:clamp(2.4rem,9vw,3.5rem)}
+  .trat-hero .intro{max-width:42ch;margin:0 auto;color:var(--ink-soft)}
+
+  /* Categorías */
+  .cat-chips{
+    display:flex;gap:8px;justify-content:center;margin-top:28px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;border-radius:999px;
+    background:var(--white);color:var(--forest-deep);
+    font-size:.82rem;font-weight:500;letter-spacing:.04em;
+    box-shadow:var(--shadow-soft);
+    border:1px solid rgba(168,213,194,.4);
+  }
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+  .chip.warm .dot{background:var(--copper)}
+  .chip.soft .dot{background:var(--blush)}
+
+  /* Grid servicios */
+  .services-section{background:var(--cream)}
+  .services-stack{display:grid;gap:28px;margin-top:12px}
+
+  .service{
+    position:relative;
+    background:var(--white);
+    border-radius:var(--radius-xl);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(168,213,194,.25);
+  }
+  .service-media{
+    position:relative;aspect-ratio:16/10;overflow:hidden;
+    background:linear-gradient(135deg,var(--mint-soft),var(--sage));
+  }
+  .service-media img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .6s ease;
+  }
+  .service:hover .service-media img{transform:scale(1.04)}
+  .service-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 50%,rgba(20,48,42,.35) 100%);
+    pointer-events:none;
+  }
+  .service-badge{
+    position:absolute;top:14px;left:14px;z-index:2;
+    padding:6px 12px;border-radius:999px;
+    background:rgba(245,240,232,.95);
+    font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--forest-deep);
+    backdrop-filter:blur(8px);
+  }
+  .service-price{
+    position:absolute;bottom:14px;right:14px;z-index:2;
+    padding:10px 16px;border-radius:999px;
+    background:linear-gradient(135deg,var(--copper),var(--copper-deep));
+    color:var(--cream);
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.2rem;
+    box-shadow:0 10px 20px -8px rgba(167,127,82,.5);
+  }
+  .service-price small{font-size:.75rem;font-weight:400;opacity:.8;margin-right:2px}
+
+  .service-body{padding:26px 24px 28px}
+  .service-name{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;
+    color:var(--forest-deep);line-height:1.15;font-weight:500;
+    margin-bottom:6px;
+  }
+  .tagline{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    color:var(--forest);font-size:1.05rem;margin:0 0 18px;
+  }
+  .includes-title{
+    font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--copper-deep);margin:18px 0 10px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .includes-title::after{
+    content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,var(--copper),transparent);
+  }
+  .includes{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+  .includes li{position:relative;padding-left:26px;font-size:.94rem;color:var(--ink)}
+  .includes li::before{
+    content:"";position:absolute;left:0;top:.55em;
+    width:12px;height:12px;
+    background:linear-gradient(135deg,var(--mint),var(--sage));
+    border-radius:50% 0 50% 50%;
+    transform:rotate(45deg);
+    box-shadow:inset 0 -1px 2px rgba(30,63,52,.15);
+  }
+  .gift{
+    margin-top:18px;padding:14px 16px;
+    background:linear-gradient(135deg,var(--mint-mist),var(--mint-soft));
+    border-radius:14px;
+    font-size:.9rem;color:var(--forest-deep);
+    display:flex;gap:12px;align-items:flex-start;
+    border:1px dashed rgba(45,90,74,.28);
+  }
+  .gift-icon{
+    flex:0 0 28px;height:28px;border-radius:50%;
+    background:var(--forest);color:var(--mint);
+    display:grid;place-items:center;
+  }
+  .gift-label{
+    display:block;font-weight:600;font-size:.68rem;
+    letter-spacing:.18em;text-transform:uppercase;
+    color:var(--copper-deep);margin-bottom:2px;
+  }
+  .service-cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:22px;width:100%;
+    padding:14px 20px;border-radius:999px;
+    background:var(--forest);color:var(--cream);
+    font-weight:500;font-size:.92rem;letter-spacing:.04em;
+    box-shadow:var(--shadow-soft);
+    transition:background .2s, transform .15s;
+  }
+  .service-cta:hover{background:var(--forest-deep)}
+  .service-cta:active{transform:translateY(1px)}
+  .service-cta svg{transition:transform .2s}
+  .service-cta:hover svg{transform:translateX(3px)}
+  .service.warm .service-cta{background:linear-gradient(135deg,var(--copper),var(--copper-deep))}
+  .service.warm .service-cta:hover{background:var(--copper-deep)}
+
+  /* Variantes de servicio */
+  .service.warm{background:linear-gradient(180deg,var(--white) 60%,var(--peach) 140%)}
+  .service.warm .service-media{background:linear-gradient(135deg,var(--peach),var(--blush))}
+  .service.deep .service-media{background:linear-gradient(135deg,var(--moss),var(--forest))}
+
+  /* CTA final */
+  .trat-cta{
+    background:
+      radial-gradient(80% 60% at 20% 10%, rgba(168,213,194,.4), transparent 60%),
+      linear-gradient(180deg,var(--forest),var(--forest-deep));
+    color:var(--cream);text-align:center;
+  }
+  .trat-cta h2{color:var(--cream)}
+  .trat-cta .eyebrow{color:var(--mint)}
+  .trat-cta p{color:rgba(245,240,232,.88);max-width:40ch;margin:0 auto 22px}
+
+  @media (min-width:720px){
+    .services-stack{grid-template-columns:repeat(2,1fr)}
+    .service.featured{grid-column:1/-1}
+    .service.featured{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+    .service.featured .service-media{aspect-ratio:auto;height:100%}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="leafGrad" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#CDE4D8"/><stop offset="60%" stop-color="#A8D5C2"/><stop offset="100%" stop-color="#8FB8A3"/>
+    </linearGradient>
+    <symbol id="leaf" viewBox="0 0 200 200">
+      <path d="M100 10 C 55 30, 28 80, 38 140 C 50 180, 90 195, 100 195 C 110 195, 150 180, 162 140 C 172 80, 145 30, 100 10 Z" fill="url(#leafGrad)"/>
+      <path d="M100 10 L100 195" stroke="#2D5A4A" stroke-width="1" opacity=".35" fill="none"/>
+      <path d="M100 40 Q125 55 148 85 M100 70 Q128 85 152 115 M100 100 Q128 115 150 145 M100 40 Q75 55 52 85 M100 70 Q72 85 48 115 M100 100 Q72 115 50 145" stroke="#2D5A4A" stroke-width=".8" fill="none" opacity=".3"/>
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 120 200">
+      <path d="M60 10 L60 190" stroke="#4A7560" stroke-width="1.5" fill="none"/>
+      <ellipse cx="40" cy="50" rx="18" ry="9" fill="#8FB8A3" transform="rotate(-35 40 50)"/>
+      <ellipse cx="80" cy="70" rx="18" ry="9" fill="#A8D5C2" transform="rotate(35 80 70)"/>
+      <ellipse cx="42" cy="95" rx="18" ry="9" fill="#8FB8A3" transform="rotate(-35 42 95)"/>
+      <ellipse cx="78" cy="120" rx="18" ry="9" fill="#A8D5C2" transform="rotate(35 78 120)"/>
+      <ellipse cx="44" cy="145" rx="16" ry="8" fill="#8FB8A3" transform="rotate(-35 44 145)"/>
+      <ellipse cx="76" cy="165" rx="16" ry="8" fill="#A8D5C2" transform="rotate(35 76 165)"/>
+    </symbol>
+    <symbol id="logo-mint" viewBox="0 0 24 24">
+      <path d="M12 2c3 4 5 8 5 12a5 5 0 0 1-10 0c0-4 2-8 5-12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="gift" viewBox="0 0 24 24">
+      <path d="M20 12v10H4V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 7h20v5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg width="18" height="18"><use href="#logo-mint"/></svg></span>
+      Menta <em>Spa</em>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="especialista.html">Especialista</a>
+      <a href="tratamientos.html" class="active">Tratamientos</a>
+      <a href="citas.html">Citas</a>
+      <a href="historia.html">Mi historia</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="trat-hero">
+  <svg class="leaf-deco tr" aria-hidden="true"><use href="#leaf"/></svg>
+  <svg class="leaf-deco bl" aria-hidden="true"><use href="#sprig"/></svg>
+  <div class="container content-above">
+    <svg class="divider-leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 4 5 8 5 12a5 5 0 0 1-10 0c0-4 2-8 5-12Z"/></svg>
+    <span class="eyebrow">Menú de servicios</span>
+    <h1>Nuestros <span class="italic">tratamientos</span></h1>
+    <p class="intro">Cada servicio está diseñado desde una mirada médica, aplicada con sensibilidad estética y sentido humano.</p>
+
+    <div class="cat-chips" aria-hidden="true">
+      <span class="chip"><span class="dot"></span> Faciales</span>
+      <span class="chip warm"><span class="dot"></span> Masajes</span>
+      <span class="chip soft"><span class="dot"></span> Bienestar</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="services-section">
+  <svg class="leaf-deco tl" aria-hidden="true" style="opacity:.15"><use href="#leaf"/></svg>
+  <div class="container content-above">
+    <div class="services-stack">
+
+      <!-- 1. Facial Limpieza Profunda -->
+      <article class="service featured">
+        <div class="service-media">
+          <span class="service-badge">Protocolo Menta</span>
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80"
+               alt="Tratamiento facial de limpieza profunda" loading="lazy" onerror="this.style.display='none'"/>
+          <span class="service-price"><small>$</small>399</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-name">Facial Limpieza Profunda</h3>
+          <p class="tagline">“El reinicio que tu piel necesita.”</p>
+          <p style="font-size:.94rem;color:var(--ink-soft);margin:0">Un protocolo completo de ocho pasos que combina aparatología clínica y nutrición profunda.</p>
+          <div class="includes-title">Incluye</div>
+          <ul class="includes">
+            <li>Exfoliante</li>
+            <li>Skin scrubber</li>
+            <li>Microdermoabrasión</li>
+            <li>Alta frecuencia</li>
+            <li>Vitamina C / suero nutritivo</li>
+            <li>Máscara facial LED</li>
+            <li>Mascarilla</li>
+            <li>Drenaje linfático facial</li>
+          </ul>
+          <div class="gift">
+            <div class="gift-icon"><svg width="14" height="14"><use href="#gift"/></svg></div>
+            <div>
+              <span class="gift-label">Promoción de introducción</span>
+              Incluye masaje relajante en espalda sin costo adicional.
+            </div>
+          </div>
+          <a class="service-cta" href="citas.html?servicio=facial">
+            Reservar este tratamiento
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. Piedras Calientes -->
+      <article class="service warm">
+        <div class="service-media">
+          <span class="service-badge">Masaje</span>
+          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"
+               alt="Masaje con piedras calientes de basalto" loading="lazy" onerror="this.style.display='none'"/>
+          <span class="service-price"><small>$</small>499</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-name">Masaje con Piedras Calientes</h3>
+          <p class="tagline">“Calor que libera tensión profunda.”</p>
+          <ul class="includes">
+            <li>Masaje corporal con piedras de basalto calientes</li>
+            <li>Liberación de tensión muscular y estrés</li>
+          </ul>
+          <div class="gift">
+            <div class="gift-icon"><svg width="14" height="14"><use href="#gift"/></svg></div>
+            <div><span class="gift-label">De regalo</span>Facial con aparatología incluido.</div>
+          </div>
+          <a class="service-cta" href="citas.html?servicio=piedras">
+            Reservar este tratamiento
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 3. Descontracturante -->
+      <article class="service">
+        <div class="service-media">
+          <span class="service-badge">Masaje</span>
+          <img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=900&q=80"
+               alt="Masaje descontracturante de espalda" loading="lazy" onerror="this.style.display='none'"/>
+          <span class="service-price"><small>$</small>399</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-name">Masaje Descontracturante</h3>
+          <p class="tagline">“Adiós a los nudos de tensión.”</p>
+          <ul class="includes">
+            <li>Técnica dirigida a contracturas musculares profundas</li>
+            <li>Ideal para dolores cervicales, lumbares y tensión acumulada</li>
+          </ul>
+          <div class="gift">
+            <div class="gift-icon"><svg width="14" height="14"><use href="#gift"/></svg></div>
+            <div><span class="gift-label">De regalo</span>Facial con aparatología incluido.</div>
+          </div>
+          <a class="service-cta" href="citas.html?servicio=descontracturante">
+            Reservar este tratamiento
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 4. Reflexología Podal -->
+      <article class="service deep">
+        <div class="service-media">
+          <span class="service-badge">Bienestar</span>
+          <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?auto=format&fit=crop&w=900&q=80"
+               alt="Reflexología podal" loading="lazy" onerror="this.style.display='none'"/>
+          <span class="service-price"><small>$</small>350</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-name">Reflexología Podal</h3>
+          <p class="tagline">“El cuerpo habla a través de los pies.”</p>
+          <div class="includes-title">Tratamos</div>
+          <ul class="includes">
+            <li>Insomnio</li>
+            <li>Estreñimiento</li>
+            <li>Dolor lumbar</li>
+            <li>Migraña</li>
+          </ul>
+          <div class="gift">
+            <div class="gift-icon"><svg width="14" height="14"><use href="#gift"/></svg></div>
+            <div><span class="gift-label">De regalo</span>Pedicura Spa completa.</div>
+          </div>
+          <a class="service-cta" href="citas.html?servicio=reflexologia">
+            Reservar este tratamiento
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 5. Relajante Cuerpo Completo -->
+      <article class="service">
+        <div class="service-media">
+          <span class="service-badge">Masaje</span>
+          <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=80"
+               alt="Masaje relajante de cuerpo completo" loading="lazy" onerror="this.style.display='none'"/>
+          <span class="service-price"><small>$</small>399</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-name">Masaje Relajante Cuerpo Completo</h3>
+          <p class="tagline">“Una hora de bienestar total.”</p>
+          <ul class="includes">
+            <li>Técnica sueca / relajante</li>
+            <li>Libera tensión muscular y mental</li>
+          </ul>
+          <div class="gift">
+            <div class="gift-icon"><svg width="14" height="14"><use href="#gift"/></svg></div>
+            <div><span class="gift-label">De regalo</span>Pedicura Spa incluida.</div>
+          </div>
+          <a class="service-cta" href="citas.html?servicio=relajante">
+            Reservar este tratamiento
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 6. Drenaje Linfático -->
+      <article class="service">
+        <div class="service-media">
+          <span class="service-badge">Bienestar</span>
+          <img src="https://images.unsplash.com/photo-1544161512-6f7d2a9d1e9e?auto=format&fit=crop&w=900&q=80"
+               alt="Drenaje linfático" loading="lazy" onerror="this.style.display='none'"/>
+          <span class="service-price"><small>$</small>350</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-name">Drenaje Linfático Cuerpo Completo</h3>
+          <p class="tagline">“Tu sistema, en equilibrio.”</p>
+          <div class="includes-title">Beneficios</div>
+          <ul class="includes">
+            <li>Mejora la circulación</li>
+            <li>Reduce la inflamación</li>
+            <li>Libera toxinas</li>
+            <li>Ideal post-procedimientos o retención de líquidos</li>
+          </ul>
+          <a class="service-cta" href="citas.html?servicio=drenaje">
+            Reservar este tratamiento
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 7. Kids Spa -->
+      <article class="service warm">
+        <div class="service-media">
+          <span class="service-badge">Kids</span>
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80"
+               alt="Kids spa con esmaltado y maquillaje" loading="lazy" onerror="this.style.display='none'"/>
+          <span class="service-price"><small>$</small>299</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-name">Kids Spa</h3>
+          <p class="tagline">“Porque ellas también merecen mimos.”</p>
+          <div class="includes-title">Incluye</div>
+          <ul class="includes">
+            <li>Mascarilla facial orgánica</li>
+            <li>Esmaltado de manos</li>
+            <li>Pedi spa con esmaltado</li>
+            <li>Peinado</li>
+            <li>Maquillaje de fantasía</li>
+          </ul>
+          <a class="service-cta" href="citas.html?servicio=kids">
+            Reservar este tratamiento
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="trat-cta">
+  <svg class="leaf-deco tl" aria-hidden="true" style="opacity:.15"><use href="#leaf"/></svg>
+  <svg class="leaf-deco br" aria-hidden="true" style="opacity:.18"><use href="#sprig"/></svg>
+  <div class="container content-above">
+    <span class="eyebrow">Reserva</span>
+    <h2>¿Lista para tu sesión?</h2>
+    <p>Elige tu tratamiento, fecha y hora en pocos segundos. Confirmamos disponibilidad por WhatsApp.</p>
+    <a class="btn btn-mint" href="citas.html">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg>
+      Agendar mi cita
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="logo">
+      <span class="logo-mark"><svg width="18" height="18"><use href="#logo-mint"/></svg></span>
+      Menta <em>Spa</em>
+    </div>
+    <p><em>Frescura · Precisión · Cuidado · Renovación</em></p>
+    <nav class="footer-nav" aria-label="Pie de página">
+      <a href="index.html">Inicio</a>
+      <a href="especialista.html">Especialista</a>
+      <a href="tratamientos.html">Tratamientos</a>
+      <a href="citas.html">Citas</a>
+      <a href="historia.html">Mi historia</a>
+    </nav>
+    <p>© <span id="year"></span> Menta Spa — Especialista: Erika</p>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/?text=Hola%20Menta%20Spa%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L0 24l6.5-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4zm-3 12.7c-.3.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4-.1.7.5.3.6 1 2.2 1 2.3 0 .1.1.3 0 .5-.1.2-.2.3-.3.5-.1.1-.3.4-.4.5-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.2.5.2.7 0 .2-.2.8-.8 1-1.1.2-.4.4-.3.7-.2.3.1 1.7.8 2 .9.3.1.5.2.6.4.1.2.1.7-.1 1.4z"/></svg>
+</a>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
